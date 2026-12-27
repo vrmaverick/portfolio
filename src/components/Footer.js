@@ -1,30 +1,45 @@
-import React from 'react';
-import './Footer.css';
+import React, { useState } from "react";
+import Tilt from "./Tilt";
+import { profile } from "../data/portfolio";
 
 const Footer = () => {
+  const [copied, setCopied] = useState(false);
+  const copy = () =>
+    navigator.clipboard?.writeText(profile.email).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    });
+
   return (
-    <footer className="footer">
-      <div className="footer-content">
-        <div className="contact-info">
-          <p>Email: <a href="mailto:vedantranade2612@gmail.com">vedantranade2612@gmail.com</a></p>
+    <footer className="footer" id="contact">
+      <div className="cta" data-reveal>
+        <div className="cta__shine" aria-hidden="true" />
+        <p className="eyebrow mono">Open to AI / ML Engineering roles</p>
+        <h2 className="cta__title">Let's build something intelligent.</h2>
+        <div className="cta__actions">
+          <Tilt href={`mailto:${profile.email}`} variant="dark">Email Vedant ↗</Tilt>
+          <Tilt as="button" type="button" onClick={copy} variant="outline-dark">
+            {copied ? "Copied ✓" : "Copy Email"}
+          </Tilt>
         </div>
-        <div className="social-linkss">
-          <a href="https://github.com/vrmaverick" target="_blank" rel="noopener noreferrer">
-            <i className="fab fa-github social-icon"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/vedant-ranade-683867271/" target="_blank" rel="noopener noreferrer">
-            <i className="fab fa-linkedin social-icon"></i>
-          </a>
-          <a href="https://www.instagram.com/vedant.iso/" target="_blank" rel="noopener noreferrer">
-            <i className="fab fa-instagram social-icon"></i>
-          </a>
-          <a href="https://twitter.com/vr_maverick" target="_blank" rel="noopener noreferrer">
-            <i className="fab fa-twitter social-icon"></i>
-          </a>
+        <div className="cta__links mono">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={`tel:${profile.phone.replace(/-/g, "")}`}>{profile.phone}</a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+      <div className="footer__base mono">
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <div className="footer__social">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i className="fab fa-github" /></a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i className="fab fa-linkedin" /></a>
+          <a href={profile.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i className="fab fa-instagram" /></a>
+          <a href={profile.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i className="fab fa-twitter" /></a>
         </div>
       </div>
     </footer>
   );
-}
+};
 
 export default Footer;
