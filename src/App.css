@@ -1325,11 +1325,19 @@ main,
 
 /* ============ Resume ============ */
 .resume__head {
+  max-width: 920px;
+  margin: 0 auto 16px;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px;
-  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .resume__actions {
