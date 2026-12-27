@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import Tilt from "./Tilt";
 import { profile } from "../data/portfolio";
-import resumePdf from "../reports/Resume.pdf";
 
 const links = [
+  { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#education", label: "Education" },
@@ -35,8 +35,8 @@ const Nav = () => {
               {l.label}
             </a>
           ))}
-          <Tilt href={resumePdf} target="_blank" rel="noopener noreferrer" variant="pill">
-            Resume ↗
+          <Tilt href="#resume" variant="pill" onClick={() => setOpen(false)}>
+            Resume
           </Tilt>
         </nav>
 

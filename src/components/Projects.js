@@ -57,6 +57,37 @@ const ProjectCard = ({ project, index }) => {
   );
 };
 
+const MiniCard = ({ project: p }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <article className="mini card">
+      <img src={p.image} alt="" loading="lazy" />
+      <div className="mini__body">
+        <h4 className="mini__title">{p.title}</h4>
+        <p>{p.description}</p>
+        {open && p.details && (
+          <dl className="pcard__details">
+            {p.details.map((d) => (
+              <div key={d.label}>
+                <dt className="mono">{d.label}</dt>
+                <dd>{d.content}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <div className="mini__links">
+          <a href={p.github} target="_blank" rel="noopener noreferrer" className="link mono">GitHub ↗</a>
+          {p.details && (
+            <button type="button" className="link mono" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+              {open ? "Less −" : "Details +"}
+            </button>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+};
+
 const Projects = () => {
   const [drawer, setDrawer] = useState(false);
 
@@ -85,13 +116,7 @@ const Projects = () => {
           <div className="drawer__inner">
             <div className="drawer__grid">
               {additionalProjects.map((p) => (
-                <a key={p.title} href={p.github} target="_blank" rel="noopener noreferrer" className="mini card">
-                  <img src={p.image} alt="" loading="lazy" />
-                  <div>
-                    <h4 className="mini__title">{p.title} <span className="accent">↗</span></h4>
-                    <p>{p.description}</p>
-                  </div>
-                </a>
+                <MiniCard key={p.title} project={p} />
               ))}
             </div>
             <ul className="repo-list">

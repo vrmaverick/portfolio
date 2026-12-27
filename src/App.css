@@ -595,12 +595,6 @@ main,
   color: #c9c7c1;
 }
 
-.hero__about {
-  max-width: 58ch;
-  margin-top: 12px;
-  font-size: 0.95rem;
-}
-
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1270,6 +1264,110 @@ main,
 }
 
 /* ============ Responsive ============ */
+/* ============ About ============ */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.about__copy p {
+  font-size: clamp(1rem, 1.25vw, 1.08rem);
+  line-height: 1.7;
+  max-width: 62ch;
+}
+
+.about__copy p + p {
+  margin-top: 16px;
+}
+
+.about__closing {
+  color: var(--ink-primary);
+}
+
+.about__facts {
+  padding: 26px;
+  display: grid;
+  gap: 22px;
+}
+
+.about__facts .tags {
+  margin-top: 10px;
+}
+
+.about__label {
+  font-size: 0.7rem;
+  color: var(--accent-live);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ============ Mini project cards (drawer) ============ */
+.drawer__grid {
+  align-items: start;
+}
+
+.mini__body p {
+  line-height: 1.55;
+}
+
+.mini__links {
+  display: flex;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.mini .pcard__details {
+  margin-top: 12px;
+  font-size: 0.82rem;
+}
+
+/* ============ Resume ============ */
+.resume__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.resume__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.resume__frame {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(8px, 1.4vw, 16px);
+}
+
+.resume__img {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.resume__img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s var(--ease);
+}
+
+.resume__img:hover img {
+  transform: scale(1.01);
+}
+
+@media (max-width: 980px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 980px) {
   .pgrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

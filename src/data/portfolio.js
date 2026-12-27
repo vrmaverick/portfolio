@@ -59,8 +59,15 @@ export const profile = {
 };
 
 export const about = {
-  short:
-    "Master's in AI at Northeastern (Machine Learning concentration). Outside work: aquariums, geopolitics, chess and cricket.",
+  heading: "Hey there! I'm Vedant.",
+  paragraphs: [
+    "I'm pursuing my Master's in Artificial Intelligence at Northeastern University, Boston, with a concentration in Machine Learning.",
+    "I'm passionate about building intelligent systems that combine creativity with data-driven insight, and I love experimenting with emerging technologies to build efficient, impactful solutions.",
+    "Beyond academics, I read tech blogs, follow the latest AI research and the people shaping where the field is going.",
+  ],
+  interests: ["Machine Learning", "Deep Learning", "Data Analysis", "Backend Scripting", "Agentic AI", "Generative AI"],
+  hobbies: ["Aquarium keeping", "Geopolitical analysis", "Chess", "Cricket"],
+  closing: "Let's connect and bring innovative ideas to life!",
 };
 
 export const experiences = [
@@ -100,7 +107,9 @@ export const experiences = [
         title: "Web Developer Intern",
         duration: "Dec 2023",
         bullets: [
-          "Developed and maintained PHP backend automation with SQL-based data management; customized client websites and collaborated with design and development teams to speed up delivery.",
+          "Developed and maintained PHP-based backend automation and ensured efficient data management using SQL.",
+          "Customized websites to evolving client requirements, improving user experience.",
+          "Collaborated cross-functionally with design and development teams to accelerate project delivery and quality.",
         ],
         tags: ["Flask", "PHP", "Postgres", "Git"],
       },
@@ -275,6 +284,11 @@ export const additionalProjects = [
     image: imgOcr,
     description: "Benchmarked Gemini, Grok and local Ollama LLMs on a curated document dataset for accuracy, latency and security trade-offs; prototyped on Streamlit.",
     github: "https://github.com/vrmaverick/Personal_Info_OCR",
+    details: [
+      { label: "Key Features", content: "Reproducible, comparative results across models; building a workflow for grounded, reliable extraction." },
+      { label: "Tech Stack", content: "Python for data processing; Pandas for summarizing results and aggregation; Jupyter/CLI scripts for the full pipeline." },
+      { label: "Results", content: "Compared the accuracy, latency and security trade-offs of different models." },
+    ],
   },
   {
     title: "Car Valuation",

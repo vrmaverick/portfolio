@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Tilt from "./Tilt";
-import { profile, about } from "../data/portfolio";
+import { profile } from "../data/portfolio";
 import portrait from "../images/profile.jpeg";
 
 const Hero = () => {
@@ -28,7 +28,6 @@ const Hero = () => {
           </h2>
           <p className="hero__role mono" data-reveal style={{ "--d": "160ms" }}>{profile.role}</p>
           <p className="hero__summary" data-reveal style={{ "--d": "220ms" }}>{profile.summary}</p>
-          <p className="hero__about" data-reveal style={{ "--d": "260ms" }}>{about.short}</p>
           <div className="hero__actions" data-reveal style={{ "--d": "300ms" }}>
             <Tilt href="#experience" variant="solid" className="hide-sm">Experience ↓</Tilt>
             <Tilt href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</Tilt>
