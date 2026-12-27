@@ -6,8 +6,8 @@ import resumePdf from "../reports/Resume.pdf";
 const links = [
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
-  { href: "#reports", label: "Reports" },
   { href: "#education", label: "Education" },
+  { href: "#reports", label: "Reports" },
 ];
 
 const Nav = () => {

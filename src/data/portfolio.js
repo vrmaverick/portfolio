@@ -59,12 +59,8 @@ export const profile = {
 };
 
 export const about = {
-  paragraphs: [
-    "I'm pursuing my Master's in Artificial Intelligence at Northeastern University, Boston, with a concentration in Machine Learning. My interests span Machine Learning, Deep Learning, Data Analysis, Backend scripting, Agentic AI and Generative AI.",
-    "Beyond academics I read tech blogs, follow the latest AI research, and spend time on aquarium keeping, geopolitical analysis, chess and cricket.",
-  ],
-  goal:
-    "Currently working on an Agentic AI project and completing CV certification, then learning the Snowflake platform and moving on to AWS certification.",
+  short:
+    "Master's in AI at Northeastern (Machine Learning concentration). Outside work: aquariums, geopolitics, chess and cricket.",
 };
 
 export const experiences = [
@@ -229,6 +225,9 @@ export const featuredProjects = [
       { label: "Results", content: "Benchmarked multiple algorithms across key performance metrics for robustness." },
     ],
   },
+];
+
+export const additionalProjects = [
   {
     title: "RentalBike: Demand Forecasting & Pricing",
     image: imgBike,
@@ -271,9 +270,6 @@ export const featuredProjects = [
       { label: "Results", content: "Fast, user-friendly complaint sorting; built for the Semester 7 AI curriculum." },
     ],
   },
-];
-
-export const additionalProjects = [
   {
     title: "MyOCR: Reliable OCR on Personal & Medical Documents",
     image: imgOcr,

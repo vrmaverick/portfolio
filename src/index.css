@@ -17,6 +17,8 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --radius: 14px;
   --max: 1180px;
+  --gap-section: clamp(88px, 10vw, 128px);
+  --panel-pad: clamp(32px, 5vw, 64px);
 }
 
 *,

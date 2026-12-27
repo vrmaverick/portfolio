@@ -10,7 +10,7 @@ const Logo = ({ company, logo, monogram }) => (
 const Experience = () => (
   <section className="section" id="experience">
     <div className="section__head" data-reveal>
-      <p className="eyebrow mono">01 / Experience</p>
+      <p className="eyebrow mono">Experience</p>
       <h2 className="section__title">Where I've shipped.</h2>
     </div>
 

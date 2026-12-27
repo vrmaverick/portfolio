@@ -31,26 +31,31 @@ export function accentAt(now, phase = 0) {
 
 export const rgb = (c, alpha = 1) => `rgba(${c[0]},${c[1]},${c[2]},${alpha})`;
 
-// Pushes the live accent into CSS custom properties 4x a second. The cycle is
-// 60s long, so steps are invisible, and this avoids restyling the page every frame.
+// Pushes the live accent into CSS custom properties about once a second (the
+// cycle is 60s, so steps are invisible). Updates are skipped while the page is
+// scrolling, because changing :root variables restyles the whole document.
 export function useAccentCycle() {
   useEffect(() => {
     const root = document.documentElement;
-    let raf;
-    let last = 0;
-    const tick = (now) => {
-      if (now - last > 250) {
-        last = now;
-        const c = accentAt(now);
-        root.style.setProperty("--accent-live", rgb(c));
-        root.style.setProperty("--accent-rgb", c.join(","));
-        const c2 = accentAt(now, 0.2);
-        root.style.setProperty("--accent-2-rgb", c2.join(","));
-      }
-      raf = requestAnimationFrame(tick);
+    let lastScroll = 0;
+    const onScroll = () => {
+      lastScroll = performance.now();
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const apply = () => {
+      const now = performance.now();
+      if (now - lastScroll < 200) return;
+      const c = accentAt(now);
+      root.style.setProperty("--accent-live", rgb(c));
+      root.style.setProperty("--accent-rgb", c.join(","));
+      root.style.setProperty("--accent-2-rgb", accentAt(now, 0.2).join(","));
+    };
+    apply();
+    const id = setInterval(apply, 1000);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      clearInterval(id);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 }
 
@@ -60,8 +65,12 @@ export function useTilt(max = 7) {
   useEffect(() => {
     const el = ref.current;
     if (!el || prefersReducedMotion()) return;
+    let r = null;
+    const enter = () => {
+      r = el.getBoundingClientRect();
+    };
     const move = (e) => {
-      const r = el.getBoundingClientRect();
+      if (!r) r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
       el.style.setProperty("--mx", `${x * 100}%`);
@@ -69,11 +78,14 @@ export function useTilt(max = 7) {
       el.style.transform = `perspective(500px) rotateX(${(0.5 - y) * max * 2}deg) rotateY(${(x - 0.5) * max * 2}deg) translateY(-2px)`;
     };
     const leave = () => {
+      r = null;
       el.style.transform = "";
     };
+    el.addEventListener("pointerenter", enter);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
     return () => {
+      el.removeEventListener("pointerenter", enter);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerleave", leave);
     };

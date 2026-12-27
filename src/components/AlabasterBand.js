@@ -1,28 +1,28 @@
 import React from "react";
-import { education, reports, stack, skillIcons } from "../data/portfolio";
+import { education, reports, stack } from "../data/portfolio";
 
 const AlabasterBand = () => (
   <section className="band" data-reveal>
     <div className="band__inner">
       <div className="band__block" id="education">
-        <p className="eyebrow mono">03 / Education</p>
-        <h2 className="section__title">Education.</h2>
+        <p className="eyebrow mono">Education</p>
+        <h2 className="section__title">Where I studied.</h2>
         <div className="edu">
           {education.map((e) => (
             <div key={e.school} className="edu__item">
               <div className="edu__head">
-                <h3 className="card__title">{e.degree}</h3>
                 <span className="mono edu__gpa">GPA {e.gpa}</span>
+                <h3 className="card__title">{e.degree}</h3>
               </div>
               <p className="edu__school">
                 {e.school} <span className="mono">· {e.duration}</span>
               </p>
               <p className="edu__desc">{e.description}</p>
-              <div className="tags tags--dark">
+              <ul className="xp__bullets edu__bullets">
                 {e.highlights.map((h) => (
-                  <span key={h} className="tag mono">{h}</span>
+                  <li key={h}>{h}</li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
@@ -30,8 +30,8 @@ const AlabasterBand = () => (
 
       <div className="band__split">
         <div className="band__block" id="reports">
-          <p className="eyebrow mono">04 / Technical Reports</p>
-          <h2 className="section__title">Reports.</h2>
+          <p className="eyebrow mono">Technical Reports</p>
+          <h2 className="section__title">Deep dives.</h2>
           <ul className="reports">
             {reports.map((r, i) => (
               <li key={r.title}>
@@ -46,8 +46,8 @@ const AlabasterBand = () => (
         </div>
 
         <div className="band__block" id="stack">
-          <p className="eyebrow mono">05 / Core Stack</p>
-          <h2 className="section__title">Core stack.</h2>
+          <p className="eyebrow mono">Core Stack</p>
+          <h2 className="section__title">What I work with.</h2>
           <div className="stack">
             {stack.map((s) => (
               <div key={s.group} className="stack__group">
@@ -56,13 +56,6 @@ const AlabasterBand = () => (
               </div>
             ))}
           </div>
-          <ul className="icons">
-            {skillIcons.map((s) => (
-              <li key={s.name} title={s.name}>
-                <img src={s.icon} alt={s.name} />
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </div>

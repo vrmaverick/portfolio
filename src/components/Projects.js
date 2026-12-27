@@ -15,7 +15,7 @@ const ProjectCard = ({ project, index }) => {
         </div>
       </div>
       <div className="pcard__body">
-        {project.date && <span className="mono pcard__date">{project.date}</span>}
+        <span className="mono pcard__date">{project.date || "\u00a0"}</span>
         <h3 className="card__title">{project.title}</h3>
         <p className="pcard__desc">{project.description}</p>
         {project.tags && (
@@ -63,7 +63,7 @@ const Projects = () => {
   return (
     <section className="section" id="projects">
       <div className="section__head" data-reveal>
-        <p className="eyebrow mono">02 / Selected Projects</p>
+        <p className="eyebrow mono">Selected Projects</p>
         <h2 className="section__title">Things I've built.</h2>
       </div>
 
